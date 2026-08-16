@@ -1,0 +1,26 @@
+id_pedido,data_pedido,cliente_nome,email,categoria,quantidade,preco,desconto,regiao,total,total_desconto,ano,mes,faixa_valor
+1,2024-01-15,João Silva,joao@email.com,Eletrônicos,2,150.0,10,Sul,300.0,270.0,2024,1,Médio
+2,2024-01-16,Maria Santos,maria@email.com,Roupas,5,45.0,0,Nordeste,225.0,225.0,2024,1,Médio
+3,2024-01-17,Pedro Oliveira,pedro@email.com,Eletrônicos,1,500.0,15,Norte,500.0,425.0,2024,1,Médio
+4,2024-01-18,Ana Costa,ana@email.com,Livros,10,25.0,5,Centro-Oeste,250.0,237.5,2024,1,Médio
+5,2024-01-19,Carlos Mendes,carlos@email.com,Eletrônicos,3,120.0,20,Sul,360.0,288.0,2024,1,Médio
+6,2024-01-20,Lucia Ferreira,lucia@email.com,Roupas,2,60.0,0,Sudeste,120.0,120.0,2024,1,Médio
+7,2024-01-21,Roberto Alves,roberto@email.com,Eletrônicos,1,800.0,25,Norte,800.0,600.0,2024,1,Alto
+8,2024-01-22,Fernanda Rocha,fernanda@email.com,Livros,4,30.0,10,Centro-Oeste,120.0,108.0,2024,1,Médio
+9,2024-01-23,Gabriel Martins,gabriel@email.com,Roupas,7,55.0,5,Nordeste,385.0,365.75,2024,1,Médio
+10,2024-01-24,Beatriz Lima,beatriz@email.com,Eletrônicos,2,200.0,0,Sudeste,400.0,400.0,2024,1,Médio
+11,2024-01-25,Antonio Pereira,antonio@email.com,Livros,6,20.0,15,Sul,120.0,102.0,2024,1,Médio
+12,2024-01-26,Camila Souza,camila@email.com,Roupas,3,75.0,10,Norte,225.0,202.5,2024,1,Médio
+13,2024-01-27,Diego Gomes,diego@email.com,Eletrônicos,1,1200.0,20,Sudeste,1200.0,960.0,2024,1,Alto
+14,2024-01-28,Elisa Castro,elisa@email.com,Livros,5,28.0,5,Centro-Oeste,140.0,133.0,2024,1,Médio
+15,2024-01-29,Felipe Ribeiro,felipe@email.com,Roupas,4,50.0,0,Nordeste,200.0,200.0,2024,1,Médio
+16,2024-01-30,Gabriela Morais,gabriela@email.com,Eletrônicos,2,180.0,15,Sul,360.0,306.0,2024,1,Médio
+17,2024-01-31,Henrique Neves,henrique@email.com,Livros,8,22.0,10,Norte,176.0,158.4,2024,1,Médio
+18,2024-02-01,Iris Fontana,iris@email.com,Roupas,1,120.0,25,Sudeste,120.0,90.0,2024,2,Baixo
+19,2024-02-02,Julio Campos,julio@email.com,Eletrônicos,3,250.0,5,Centro-Oeste,750.0,712.5,2024,2,Alto
+20,2024-02-03,Katia Barbosa,katia@email.com,Livros,2,35.0,0,Nordeste,70.0,70.0,2024,2,Baixo
+21,2024-02-04,Leonardo Vargas,leonardo@email.com,Roupas,6,40.0,10,Sul,240.0,216.0,2024,2,Médio
+22,2024-02-05,Monica Rangel,monica@email.com,Eletrônicos,1,600.0,20,Norte,600.0,480.0,2024,2,Médio
+23,2024-02-06,Nicolas Peixoto,nicolas@email.com,Livros,3,32.0,5,Sudeste,96.0,91.19999999999999,2024,2,Baixo
+24,2024-02-07,Olivia Santos,olivia@email.com,Roupas,2,65.0,0,Centro-Oeste,130.0,130.0,2024,2,Médio
+25,2024-02-08,Patricia Gama,patricia@email.com,Eletrônicos,4,175.0,15,Nordeste,700.0,595.0,2024,2,Alto

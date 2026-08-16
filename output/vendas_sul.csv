@@ -1,0 +1,6 @@
+id_pedido,data_pedido,cliente_nome,email,categoria,quantidade,preco,desconto,regiao,total,total_desconto,ano,mes,faixa_valor
+1,2024-01-15,João Silva,joao@email.com,Eletrônicos,2,150.0,10,Sul,300.0,270.0,2024,1,Médio
+5,2024-01-19,Carlos Mendes,carlos@email.com,Eletrônicos,3,120.0,20,Sul,360.0,288.0,2024,1,Médio
+11,2024-01-25,Antonio Pereira,antonio@email.com,Livros,6,20.0,15,Sul,120.0,102.0,2024,1,Médio
+16,2024-01-30,Gabriela Morais,gabriela@email.com,Eletrônicos,2,180.0,15,Sul,360.0,306.0,2024,1,Médio
+21,2024-02-04,Leonardo Vargas,leonardo@email.com,Roupas,6,40.0,10,Sul,240.0,216.0,2024,2,Médio

@@ -1,0 +1,26 @@
+id_pedido,data_pedido,cliente_nome,email,categoria,quantidade,preco,desconto,regiao
+1,2024-01-15,João Silva,joao@email.com,Eletrônicos,2,150.00,10,Sul
+2,2024-01-16,Maria Santos,maria@email.com,Roupas,5,45.00,0,Nordeste
+3,2024-01-17,Pedro Oliveira,pedro@email.com,Eletrônicos,1,500.00,15,Norte
+4,2024-01-18,Ana Costa,ana@email.com,Livros,10,25.00,5,Centro-Oeste
+5,2024-01-19,Carlos Mendes,carlos@email.com,Eletrônicos,3,120.00,20,Sul
+6,2024-01-20,Lucia Ferreira,lucia@email.com,Roupas,2,60.00,0,Sudeste
+7,2024-01-21,Roberto Alves,roberto@email.com,Eletrônicos,1,800.00,25,Norte
+8,2024-01-22,Fernanda Rocha,fernanda@email.com,Livros,4,30.00,10,Centro-Oeste
+9,2024-01-23,Gabriel Martins,gabriel@email.com,Roupas,7,55.00,5,Nordeste
+10,2024-01-24,Beatriz Lima,beatriz@email.com,Eletrônicos,2,200.00,0,Sudeste
+11,2024-01-25,Antonio Pereira,antonio@email.com,Livros,6,20.00,15,Sul
+12,2024-01-26,Camila Souza,camila@email.com,Roupas,3,75.00,10,Norte
+13,2024-01-27,Diego Gomes,diego@email.com,Eletrônicos,1,1200.00,20,Sudeste
+14,2024-01-28,Elisa Castro,elisa@email.com,Livros,5,28.00,5,Centro-Oeste
+15,2024-01-29,Felipe Ribeiro,felipe@email.com,Roupas,4,50.00,0,Nordeste
+16,2024-01-30,Gabriela Morais,gabriela@email.com,Eletrônicos,2,180.00,15,Sul
+17,2024-01-31,Henrique Neves,henrique@email.com,Livros,8,22.00,10,Norte
+18,2024-02-01,Iris Fontana,iris@email.com,Roupas,1,120.00,25,Sudeste
+19,2024-02-02,Julio Campos,julio@email.com,Eletrônicos,3,250.00,5,Centro-Oeste
+20,2024-02-03,Katia Barbosa,katia@email.com,Livros,2,35.00,0,Nordeste
+21,2024-02-04,Leonardo Vargas,leonardo@email.com,Roupas,6,40.00,10,Sul
+22,2024-02-05,Monica Rangel,monica@email.com,Eletrônicos,1,600.00,20,Norte
+23,2024-02-06,Nicolas Peixoto,nicolas@email.com,Livros,3,32.00,5,Sudeste
+24,2024-02-07,Olivia Santos,olivia@email.com,Roupas,2,65.00,0,Centro-Oeste
+25,2024-02-08,Patricia Gama,patricia@email.com,Eletrônicos,4,175.00,15,Nordeste

@@ -1,0 +1,17 @@
+{
+    "python.defaultInterpreterPath": "C:\\Users\\edugo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": false,
+    "editor.formatOnSave": true,
+    "python.formatting.provider": "black",
+    "chat.tools.terminal.autoApprove": {
+        "/^cd /c/Users/edugo/projeto/etl/src && python main\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^cd /c/Users/edugo/projeto/etl/src && chcp 65001 && python exemplos\\.py 2>&1 \\| head -200$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

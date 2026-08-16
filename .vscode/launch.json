@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: main.py",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "python": "C:\\Users\\edugo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+        },
+        {
+            "name": "Python: exemplos.py",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/exemplos.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "python": "C:\\Users\\edugo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+        },
+        {
+            "name": "Python: Arquivo Atual",
+            "type": "python",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "python": "C:\\Users\\edugo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+        }
+    ]
+}

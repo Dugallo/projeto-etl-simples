@@ -1,0 +1,215 @@
+
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Relatório ETL</title>
+            <style>
+                body { font-family: Arial, sans-serif; margin: 20px; }
+                h1 { color: #2c3e50; }
+                table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+                th { background-color: #3498db; color: white; padding: 10px; text-align: left; }
+                td { border: 1px solid #bdc3c7; padding: 10px; }
+                tr:nth-child(even) { background-color: #ecf0f1; }
+                .info { background-color: #d5f4e6; padding: 10px; border-radius: 5px; }
+            </style>
+        </head>
+        <body>
+            <h1>📊 Relatório de Processamento ETL</h1>
+            <div class="info">
+                <p><strong>Data/Hora:</strong> 16/08/2026 18:07:25</p>
+                <p><strong>Total de Registros:</strong> 10</p>
+                <p><strong>Total de Colunas:</strong> 14</p>
+            </div>
+            
+            <h2>Primeiros 10 Registros</h2>
+            <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>id_pedido</th>
+      <th>data_pedido</th>
+      <th>cliente_nome</th>
+      <th>email</th>
+      <th>categoria</th>
+      <th>quantidade</th>
+      <th>preco</th>
+      <th>desconto</th>
+      <th>regiao</th>
+      <th>total</th>
+      <th>total_desconto</th>
+      <th>ano</th>
+      <th>mes</th>
+      <th>faixa_valor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>2024-01-15</td>
+      <td>João Silva</td>
+      <td>joao@email.com</td>
+      <td>Eletrônicos</td>
+      <td>2</td>
+      <td>150.0</td>
+      <td>10</td>
+      <td>Sul</td>
+      <td>300.0</td>
+      <td>270.0</td>
+      <td>2024</td>
+      <td>1</td>
+      <td>Médio</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>2024-01-17</td>
+      <td>Pedro Oliveira</td>
+      <td>pedro@email.com</td>
+      <td>Eletrônicos</td>
+      <td>1</td>
+      <td>500.0</td>
+      <td>15</td>
+      <td>Norte</td>
+      <td>500.0</td>
+      <td>425.0</td>
+      <td>2024</td>
+      <td>1</td>
+      <td>Médio</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>2024-01-19</td>
+      <td>Carlos Mendes</td>
+      <td>carlos@email.com</td>
+      <td>Eletrônicos</td>
+      <td>3</td>
+      <td>120.0</td>
+      <td>20</td>
+      <td>Sul</td>
+      <td>360.0</td>
+      <td>288.0</td>
+      <td>2024</td>
+      <td>1</td>
+      <td>Médio</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>2024-01-21</td>
+      <td>Roberto Alves</td>
+      <td>roberto@email.com</td>
+      <td>Eletrônicos</td>
+      <td>1</td>
+      <td>800.0</td>
+      <td>25</td>
+      <td>Norte</td>
+      <td>800.0</td>
+      <td>600.0</td>
+      <td>2024</td>
+      <td>1</td>
+      <td>Alto</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>2024-01-24</td>
+      <td>Beatriz Lima</td>
+      <td>beatriz@email.com</td>
+      <td>Eletrônicos</td>
+      <td>2</td>
+      <td>200.0</td>
+      <td>0</td>
+      <td>Sudeste</td>
+      <td>400.0</td>
+      <td>400.0</td>
+      <td>2024</td>
+      <td>1</td>
+      <td>Médio</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>2024-01-27</td>
+      <td>Diego Gomes</td>
+      <td>diego@email.com</td>
+      <td>Eletrônicos</td>
+      <td>1</td>
+      <td>1200.0</td>
+      <td>20</td>
+      <td>Sudeste</td>
+      <td>1200.0</td>
+      <td>960.0</td>
+      <td>2024</td>
+      <td>1</td>
+      <td>Alto</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>2024-01-30</td>
+      <td>Gabriela Morais</td>
+      <td>gabriela@email.com</td>
+      <td>Eletrônicos</td>
+      <td>2</td>
+      <td>180.0</td>
+      <td>15</td>
+      <td>Sul</td>
+      <td>360.0</td>
+      <td>306.0</td>
+      <td>2024</td>
+      <td>1</td>
+      <td>Médio</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>2024-02-02</td>
+      <td>Julio Campos</td>
+      <td>julio@email.com</td>
+      <td>Eletrônicos</td>
+      <td>3</td>
+      <td>250.0</td>
+      <td>5</td>
+      <td>Centro-Oeste</td>
+      <td>750.0</td>
+      <td>712.5</td>
+      <td>2024</td>
+      <td>2</td>
+      <td>Alto</td>
+    </tr>
+    <tr>
+      <td>22</td>
+      <td>2024-02-05</td>
+      <td>Monica Rangel</td>
+      <td>monica@email.com</td>
+      <td>Eletrônicos</td>
+      <td>1</td>
+      <td>600.0</td>
+      <td>20</td>
+      <td>Norte</td>
+      <td>600.0</td>
+      <td>480.0</td>
+      <td>2024</td>
+      <td>2</td>
+      <td>Médio</td>
+    </tr>
+    <tr>
+      <td>25</td>
+      <td>2024-02-08</td>
+      <td>Patricia Gama</td>
+      <td>patricia@email.com</td>
+      <td>Eletrônicos</td>
+      <td>4</td>
+      <td>175.0</td>
+      <td>15</td>
+      <td>Nordeste</td>
+      <td>700.0</td>
+      <td>595.0</td>
+      <td>2024</td>
+      <td>2</td>
+      <td>Alto</td>
+    </tr>
+  </tbody>
+</table>
+            
+            <h2>Informações das Colunas</h2>
+            <table>
+                <tr><th>Coluna</th><th>Tipo</th><th>Não-Nulos</th><th>Nulos</th></tr>
+        <tr><td>id_pedido</td><td>int64</td><td>10</td><td>0</td></tr><tr><td>data_pedido</td><td>datetime64[us]</td><td>10</td><td>0</td></tr><tr><td>cliente_nome</td><td>str</td><td>10</td><td>0</td></tr><tr><td>email</td><td>str</td><td>10</td><td>0</td></tr><tr><td>categoria</td><td>category</td><td>10</td><td>0</td></tr><tr><td>quantidade</td><td>int64</td><td>10</td><td>0</td></tr><tr><td>preco</td><td>float64</td><td>10</td><td>0</td></tr><tr><td>desconto</td><td>int64</td><td>10</td><td>0</td></tr><tr><td>regiao</td><td>category</td><td>10</td><td>0</td></tr><tr><td>total</td><td>float64</td><td>10</td><td>0</td></tr><tr><td>total_desconto</td><td>float64</td><td>10</td><td>0</td></tr><tr><td>ano</td><td>int32</td><td>10</td><td>0</td></tr><tr><td>mes</td><td>int32</td><td>10</td><td>0</td></tr><tr><td>faixa_valor</td><td>category</td><td>10</td><td>0</td></tr>
+            </table>
+        </body>
+        </html>
+        

@@ -1,0 +1,282 @@
+ESTRUTURA DO PROJETO ETL
+========================
+
+c:\Users\edugo\projeto\etl/
+│
+├── 📄 README.md                          [DOCUMENTAÇÃO COMPLETA - Leia primeiro!]
+│   └─ Guia detalhado de como usar o ETL
+│      Explica cada módulo, exemplos de uso, troubleshooting
+│
+├── 📄 GUIA_RAPIDO.md                     [COMECE AQUI!]
+│   └─ Instruções rápidas para começar em 5 minutos
+│      Instalação, execução, exemplos básicos
+│
+├── 📄 requirements.txt                   [DEPENDÊNCIAS]
+│   └─ pandas>=1.3.0
+│       openpyxl>=3.6.0
+│
+├── 📁 data/                              [DADOS DE ENTRADA]
+│   └── vendas_entrada.csv                [25 registros de vendas para teste]
+│       Colunas: id_pedido, data_pedido, cliente_nome, email,
+│                categoria, quantidade, preco, desconto, regiao
+│
+├── 📁 src/                               [CÓDIGO FONTE DO ETL]
+│   │
+│   ├── main.py                           [⭐ SCRIPT PRINCIPAL]
+│   │   └─ Orquestrador do pipeline ETL
+│   │      Executa: Extract → Transform → Load
+│   │      Uso: python main.py
+│   │
+│   ├── extract.py                        [MÓDULO DE EXTRAÇÃO]
+│   │   └─ Funções para extrair dados
+│   │      • extrair_dados_csv(caminho)
+│   │      • extrair_dados_multiplos_csvs(diretorio)
+│   │      Retorna: pd.DataFrame com dados brutos
+│   │
+│   ├── transform.py                      [MÓDULO DE TRANSFORMAÇÃO]
+│   │   └─ Funções para limpar e transformar dados
+│   │      • limpar_dados(df) - Remove nulos, duplicatas
+│   │      • validar_dados(df) - Aplica regras de negócio
+│   │      • transformar_tipos(df) - Converte tipos
+│   │      • calcular_metricas(df) - Cria colunas derivadas
+│   │      • executar_pipeline_transformacao(df) - Executa tudo
+│   │      Retorna: pd.DataFrame transformado com 14 colunas
+│   │
+│   ├── load.py                           [MÓDULO DE CARREGAMENTO]
+│   │   └─ Funções para salvar dados
+│   │      • salvar_csv(df, caminho)
+│   │      • salvar_excel(df, caminho) [3 abas: Dados, Resumo, Info]
+│   │      • gerar_relatorio_html(df, caminho)
+│   │      • gerar_estatisticas(df)
+│   │      • executar_pipeline_carregamento(df, diretorio)
+│   │      Gera: CSV, Excel, HTML
+│   │
+│   └── exemplos.py                       [EXEMPLOS DE USO]
+│       └─ 6 exemplos práticos de como usar cada módulo
+│          Exemplo 1: Apenas extração
+│          Exemplo 2: Extração + Transformação
+│          Exemplo 3: Transformação passo-a-passo
+│          Exemplo 4: Filtrar e exportar
+│          Exemplo 5: Análises exploratórias
+│          Exemplo 6: Gerar múltiplos relatórios
+│          Uso: python exemplos.py
+│
+└── 📁 output/                            [DADOS DE SAÍDA]
+    ├── vendas_processadas.csv            [Dados processados em CSV]
+    ├── vendas_processadas.xlsx           [Dados processados em Excel]
+    ├── relatorio.html                    [Relatório visual]
+    │
+    ├── vendas_eletronicos.csv            [Filtro: Apenas Eletrônicos]
+    ├── vendas_sul.csv                    [Filtro: Apenas região Sul]
+    ├── vendas_premium.csv                [Filtro: Vendas > R$ 400]
+    │
+    ├── relatorio_geral.html              [Relatório geral]
+    └── relatorio_eletronicos.html        [Relatório de Eletrônicos]
+
+
+FLUXO DO ETL
+============
+
+Input (data/vendas_entrada.csv - 25 registros)
+    ↓
+    EXTRACT (src/extract.py)
+    • Ler arquivo CSV
+    • Validar integridade
+    └─→ 25 registros, 9 colunas
+    ↓
+    TRANSFORM (src/transform.py)
+    • Remover nulos
+    • Remover duplicatas
+    • Validar regras (quantidade > 0, preço > 0, email válido)
+    • Converter tipos (numérico, data, categoria)
+    • Calcular métricas:
+      - total = quantidade × preço
+      - total_desconto = total × (1 - desconto%)
+      - ano/mes = extraído de data_pedido
+      - faixa_valor = Baixo/Médio/Alto/Premium
+    └─→ 25 registros, 14 colunas (9 originais + 5 calculadas)
+    ↓
+    LOAD (src/load.py)
+    • Salvar CSV
+    • Salvar Excel (múltiplas abas)
+    • Gerar relatório HTML
+    • Exibir estatísticas
+    └─→ output/
+        • vendas_processadas.csv
+        • vendas_processadas.xlsx
+        • relatorio.html
+
+
+DADOS PROCESSADOS
+=================
+
+Colunas originais (9):
+  1. id_pedido (int)
+  2. data_pedido (datetime)
+  3. cliente_nome (str)
+  4. email (str)
+  5. categoria (category: Eletrônicos/Roupas/Livros)
+  6. quantidade (int)
+  7. preco (float)
+  8. desconto (int %)
+  9. regiao (category: Sul/Sudeste/Nordeste/Norte/Centro-Oeste)
+
+Colunas calculadas (5):
+  10. total (float) = quantidade × preco
+  11. total_desconto (float) = total × (1 - desconto/100)
+  12. ano (int) = YYYY
+  13. mes (int) = MM
+  14. faixa_valor (category: Baixo/Médio/Alto/Premium)
+
+Total de registros após transformação: 25 (0 removidos)
+
+
+COMO USAR
+=========
+
+1. INSTALAÇÃO (primeira vez)
+   pip install -r requirements.txt
+
+2. EXECUTAR ETL COMPLETO
+   cd src
+   python main.py
+   
+   Resultado esperado:
+   - Lê 25 registros de vendas
+   - Transforma com validações e cálculos
+   - Salva em CSV, Excel e HTML
+   - Exibe resumo com estatísticas
+
+3. VER EXEMPLOS
+   python exemplos.py
+   
+   Demonstra:
+   - Como usar cada módulo independentemente
+   - Como filtrar e exportar subconjuntos
+   - Como fazer análises exploratórias
+
+4. PERSONALIZAR
+   - Edite data/vendas_entrada.csv com seus dados
+   - Modifique regras em transform.py
+   - Adicione novos cálculos em calcular_metricas()
+
+
+ESTATÍSTICAS DOS DADOS
+======================
+
+Após processamento completo:
+
+  • Total de registros: 25
+  • Total de colunas: 14
+  • Registros removidos: 0
+  • Taxa de retenção: 100%
+  
+  Resumo numérico:
+  
+                 id_pedido  quantidade      preco  desconto        total  total_desconto       ano       mes
+  Contagem:        25.00       25.00     25.00     25.00      25.0000       25.0000      25.0  25.000000
+  Média:           13.00        3.52    195.08      9.80     343.4800      299.4340    2024.0   1.320000
+  Desvio Padrão:    7.36        2.40    287.48      8.10     277.7142      224.3695       0.0   0.476095
+  Mínimo:           1.00        1.00     20.00      0.00      70.0000       70.0000    2024.0   1.000000
+  25%:              7.00        2.00     35.00      5.00     130.0000      130.0000    2024.0   1.000000
+  50% (Mediana):   13.00        3.00     65.00     10.00     240.0000      225.0000    2024.0   1.000000
+  75%:             19.00        5.00    180.00     15.00     400.0000      400.0000    2024.0   2.000000
+  Máximo:          25.00       10.00   1200.00     25.00    1200.0000      960.0000    2024.0   2.000000
+
+
+COMANDOS ÚTEIS
+==============
+
+# Executar o ETL completo
+cd src && python main.py
+
+# Executar os exemplos
+cd src && python exemplos.py
+
+# Ver arquivo de dados
+cat data/vendas_entrada.csv
+
+# Ver arquivo processado
+head -5 output/vendas_processadas.csv
+
+# Contar linhas
+wc -l data/vendas_entrada.csv
+
+# Abrir relatório no navegador (Windows)
+start output/relatorio.html
+
+# Abrir relatório no navegador (Linux/Mac)
+open output/relatorio.html
+
+
+ARQUIVOS GERADOS APÓS EXECUÇÃO
+===============================
+
+Tamanhos aproximados:
+
+  Entrada:
+  • data/vendas_entrada.csv                    ~2.5 KB
+
+  Saída (após main.py):
+  • output/vendas_processadas.csv             ~2.5 KB
+  • output/vendas_processadas.xlsx            ~8.5 KB
+  • output/relatorio.html                     ~6.0 KB
+
+  Saída (após exemplos.py):
+  • output/vendas_eletronicos.csv             ~1.2 KB
+  • output/vendas_sul.csv                     ~0.6 KB
+  • output/vendas_premium.csv                 ~0.7 KB
+  • output/relatorio_geral.html               ~6.0 KB
+  • output/relatorio_eletronicos.html         ~6.0 KB
+
+  Total: ~40-50 KB
+
+
+PRÓXIMOS PASSOS
+===============
+
+1. Ler GUIA_RAPIDO.md (5 minutos)
+2. Ler README.md (20 minutos)
+3. Executar main.py
+4. Executar exemplos.py
+5. Abrir output/relatorio.html no navegador
+6. Explorar o código em src/
+7. Modificar dados e testar
+8. Adicionar novas funcionalidades
+
+
+RECURSOS EDUCACIONAIS
+======================
+
+Conceitos aprendidos:
+
+✓ Estrutura profissional de projetos Python
+✓ Padrão ETL (Extract → Transform → Load)
+✓ Manipulação de dados com Pandas
+✓ Leitura e escrita de CSV/Excel
+✓ Geração de relatórios HTML
+✓ Limpeza e validação de dados
+✓ Transformação de tipos de dados
+✓ Cálculo de métricas derivadas
+✓ Tratamento de erros
+✓ Documentação de código
+✓ Boas práticas de programming
+
+
+VERSÃO
+======
+
+ETL Project v1.0
+Data: 16/08/2024
+Python: 3.7+
+Dependências: pandas, openpyxl
+
+
+CONTATO / SUPORTE
+=================
+
+Dúvidas? Consulte:
+1. GUIA_RAPIDO.md - Inicio rápido
+2. README.md - Documentação completa
+3. src/*.py - Códigos bem comentados
+4. output/relatorio.html - Exemplos visuais
